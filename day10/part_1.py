@@ -41,22 +41,22 @@ for region in regions:
 
     # find shortest paths with BFS
     dists = []
-    prevs = []
+    #prevs = []
     for s in robots:
         dist = {}
-        prev = {}
+        #prev = {}
         queue = deque([s])
         dist[s] = 0
-        prev[s] = None
+        #prev[s] = None
         while queue:
             i = queue.popleft()
             for j in graph[i]:
                 if j not in dist:
                     dist[j] = dist[i] + 1
-                    prev[j] = i
+                    #prev[j] = i
                     queue.append(j)
         dists.append(dist)
-        prevs.append(prev)
+        #prevs.append(prev)
 
     res = sum(dist[target]-1 for dist in dists)
     result *= res
